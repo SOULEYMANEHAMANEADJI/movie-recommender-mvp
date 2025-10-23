@@ -230,7 +230,19 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- CONFIGURATION API ---
-TMDB_API_KEY = os.getenv("TMDB_API_KEY", "8265bd1679663a7ea12ac168da84d2e8")
+# Fonction pour récupérer les clés API (compatible local .env ET Streamlit Cloud secrets)
+def get_api_key(key_name, default=None):
+    """
+    Récupère une clé API depuis st.secrets (Streamlit Cloud) ou os.getenv (local .env)
+    """
+    try:
+        # Priorité 1: Streamlit secrets (pour Streamlit Cloud)
+        return st.secrets[key_name]
+    except (KeyError, FileNotFoundError, AttributeError):
+        # Priorité 2: Variable d'environnement (pour local avec .env)
+        return os.getenv(key_name, default)
+
+TMDB_API_KEY = get_api_key("TMDB_API_KEY", "8265bd1679663a7ea12ac168da84d2e8")
 TMDB_IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"
 
 # Configuration des APIs d'IA disponibles
@@ -339,10 +351,10 @@ def get_recommendations(title, df, cosine_sim, num_recommendations=5):
 def init_ai_assistant(provider_name):
     """Initialise l'assistant IA."""
     provider = AI_PROVIDERS[provider_name]
-    api_key = os.getenv(provider["api_key_env"])
+    api_key = get_api_key(provider["api_key_env"])
 
     if not api_key or api_key.startswith("your_") or "demo" in api_key:
-        return None, None, f"⚠️ Clé API manquante pour {provider_name}. Veuillez configurer le fichier .env"
+        return None, None, f"⚠️ Clé API manquante pour {provider_name}. Veuillez configurer les secrets Streamlit Cloud ou le fichier .env"
 
     try:
         if provider["type"] == "gemini":
