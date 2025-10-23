@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  cinematch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cinematch-app
+    ports:
+      - "8501:8501"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - TMDB_API_KEY=${TMDB_API_KEY}
+    env_file:
+      - .env
+    volumes:
+      # Montage des données (optionnel pour dev)
+      - ./movies.csv:/app/movies.csv:ro
+      - ./links.csv:/app/links.csv:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - cinematch-network
+
+networks:
+  cinematch-network:
+    driver: bridge
