@@ -30,8 +30,11 @@ build/
 Thumbs.db
 
 # Data files (can be large)
-*.csv
 *.zip
+
+# Allow MovieLens dataset files (required for the app)
+!movies.csv
+!links.csv
 
 # Logs
 *.log
