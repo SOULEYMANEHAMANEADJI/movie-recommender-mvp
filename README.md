@@ -1,168 +1,177 @@
-# 🎬 CinéMatch - Système de Recommandation de Films IA
+# 🎬 CinéMatch - Movie Recommendation System
 
-Application web moderne de recommandation de films utilisant l'algorithme de similarité cosinus et des assistants IA conversationnels.
+[![CI Tests](https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp/actions/workflows/ci.yml/badge.svg)](https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp/actions/workflows/ci.yml)
+[![Docker Build](https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp/actions/workflows/docker.yml/badge.svg)](https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp/actions/workflows/docker.yml)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/release/python-3130/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.40-FF4B4B.svg)](https://streamlit.io)
+
+Un système de recommandation de films intelligent avec assistant IA conversationnel, construit avec Streamlit, scikit-learn, et Groq AI.
+
+![CinéMatch Screenshot](image.png)
 
 ## ✨ Fonctionnalités
 
-- 🎯 **Recommandations personnalisées** basées sur les genres de films
-- 🤖 **Assistant IA conversationnel** avec support multi-modèles (Gemini, Groq, Hugging Face)
-- 🖼️ **Affiches de films** via l'API TMDb
-- 📱 **Design responsive** (mobile, tablette, desktop)
-- 🎨 **Interface moderne** avec animations et dégradés
-- ⚡ **Performance optimisée** avec mise en cache
+- 🎯 **Recommandations intelligentes** basées sur la similarité cosinus
+- 🤖 **Assistant IA spécialisé cinéma** avec 3 modèles Groq (Llama 3.3 70B, Llama 3.1 8B, Mixtral 8x7B)
+- 🖼️ **Affiches de films** via TMDb API
+- 📊 **Dataset MovieLens** avec 9,742 films
+- ⚡ **Réponses instantanées** (< 1 seconde)
+- 📱 **Interface moderne** et responsive
+- 🐳 **Docker ready** avec CI/CD complet
 
-## 🚀 Installation
+## 🚀 Déploiement Rapide
 
-### 1. Cloner le projet et installer les dépendances
+### Streamlit Cloud (GRATUIT - Recommandé)
+
+1. Fork ce repository
+2. Connectez-vous à [Streamlit Cloud](https://share.streamlit.io)
+3. Nouvelle app → Votre repo → `app.py`
+4. Ajoutez vos secrets (Groq API, TMDb API)
+5. Deploy! 🎉
+
+[Guide complet de déploiement →](DEPLOY_GUIDE.md)
+
+### Docker (Local)
 
 ```bash
-# Créer un environnement virtuel
+git clone https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp.git
+cd movie-recommender-mvp
+# Créer .env avec vos clés API
+docker-compose up
+```
+
+Ouvrir http://localhost:8501
+
+## 🔑 Clés API Gratuites
+
+### Groq API (Requis)
+- [console.groq.com/keys](https://console.groq.com/keys)
+- ~30 requêtes/min gratuit
+
+### TMDb API (Requis)
+- [themoviedb.org](https://www.themoviedb.org/signup)
+- 40 requêtes/10s gratuit
+
+## 📋 Installation Locale
+
+```bash
+# Clone
+git clone https://github.com/SOULEYMANEHAMANEADJI/movie-recommender-mvp.git
+cd movie-recommender-mvp
+
+# Environnement virtuel
 python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
 
-# Activer l'environnement virtuel
-# Windows:
-.\venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
-
-# Installer les dépendances
+# Install
 pip install -r requirements.txt
-```
 
-### 2. Configurer les clés API
+# Créer .env avec:
+# GROQ_API_KEY=votre_cle
+# TMDB_API_KEY=votre_cle
 
-Copier le fichier `.env.example` en `.env` et ajouter vos clés API :
-
-```bash
-cp .env.example .env
-```
-
-#### 📝 Comment obtenir les clés API gratuites :
-
-##### 🚀 **Google Gemini** (Recommandé - Très performant)
-1. Aller sur [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Se connecter avec votre compte Google
-3. Cliquer sur "Get API Key"
-4. Copier la clé et la mettre dans `.env` :
-   ```
-   GOOGLE_GEMINI_API_KEY=votre_clé_ici
-   ```
-
-##### ⚡ **Groq** (Ultra-rapide avec Llama 3)
-1. Aller sur [Groq Console](https://console.groq.com/keys)
-2. Créer un compte gratuit
-3. Générer une API Key
-4. Copier la clé et la mettre dans `.env` :
-   ```
-   GROQ_API_KEY=votre_clé_ici
-   ```
-
-##### 🤗 **Hugging Face** (Accès à de nombreux modèles)
-1. Aller sur [Hugging Face](https://huggingface.co/settings/tokens)
-2. Créer un compte
-3. Créer un nouveau token (Read access suffit)
-4. Copier le token et le mettre dans `.env` :
-   ```
-   HUGGINGFACE_API_KEY=votre_token_ici
-   ```
-
-### 3. Télécharger le dataset MovieLens
-
-1. Aller sur [Kaggle MovieLens](https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset)
-2. Télécharger le dataset (version small ou 20M)
-3. Extraire les fichiers `movies.csv` et `links.csv` dans le dossier du projet
-
-## 🎮 Utilisation
-
-Lancer l'application :
-
-```bash
+# Run
 streamlit run app.py
 ```
 
-L'application s'ouvrira dans votre navigateur à l'adresse `http://localhost:8501`
+## 🛠️ Stack Technique
 
-### Interface utilisateur :
+- Python 3.13
+- Streamlit 1.40
+- scikit-learn (cosine similarity)
+- Groq API (Llama 3.3 70B, Llama 3.1 8B, Mixtral 8x7B)
+- TMDb API
+- Docker + GitHub Actions CI/CD
 
-1. **Sélectionner un film** que vous avez aimé
-2. **Choisir le nombre de recommandations** (3-12)
-3. **Activer/Désactiver les affiches** de films
-4. **Sélectionner le moteur IA** pour l'assistant
-5. **Poser des questions** à l'assistant sur les films
+## 📖 Documentation
 
-### Exemples de questions pour l'assistant :
+| Document | Description |
+|----------|-------------|
+| [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md) | Guide de déploiement complet (20+ pages) |
+| [QUICKREF_DEPLOY.md](QUICKREF_DEPLOY.md) | Référence rapide (10 min) |
+| [DEPLOYMENT_SUMMARY.md](DEPLOYMENT_SUMMARY.md) | Résumé du déploiement |
+| [README_FINAL.md](README_FINAL.md) | Documentation complète |
 
-- "Comment fonctionne ce système de recommandation ?"
-- "Pourquoi ces films me sont recommandés ?"
-- "Recommande-moi des films d'action !"
-- "Quelle est la différence entre les genres ?"
-
-## 🛠️ Technologies utilisées
-
-- **Frontend:** Streamlit, HTML/CSS personnalisé
-- **Backend:** Python, Pandas, Scikit-learn
-- **IA:** Google Gemini, Groq (Llama 3), Hugging Face
-- **APIs:** TMDb (affiches de films)
-- **Algorithme:** Similarité cosinus sur les genres de films
-
-## 📊 Structure du projet
+## 🧪 Tests
 
 ```bash
-movie-recommender-mvp/
-├── app.py                 # Application principale
-├── requirements.txt       # Dépendances Python
-├── .env                   # Configuration des clés API (à créer)
-├── .env.example           # Exemple de configuration
-├── movies.csv            # Dataset MovieLens (à télécharger)
-├── links.csv             # Liens TMDb (à télécharger)
-└── README.md             # Ce fichier
+python test_assistant.py  # 20/20 tests passent
 ```
 
-## 🎯 Comment ça marche ?
+## 📁 Structure
 
-### Système de recommandation
+```
+├── app.py                  # Application principale
+├── requirements.txt        # Dépendances
+├── Dockerfile             # Configuration Docker
+├── docker-compose.yml     # Orchestration
+├── .streamlit/config.toml # Configuration Streamlit
+├── .github/workflows/     # CI/CD
+│   ├── ci.yml            # Tests automatisés
+│   └── docker.yml        # Build & Push Docker
+└── scripts/              # Scripts de déploiement
+```
 
-L'application utilise le **filtrage basé sur le contenu** (Content-Based Filtering) :
+## 🎯 Utilisation
 
-1. **Vectorisation** : Les genres de films sont convertis en vecteurs numériques
-2. **Similarité cosinus** : Calcul de la similarité entre les films basée sur leurs genres
-3. **Recommandations** : Sélection des N films les plus similaires
+1. **Recommandations**: Sélectionnez un film → Obtenez des suggestions similaires
+2. **Assistant IA**: Posez des questions sur le cinéma → Réponses instantanées
 
-### Assistant IA
+## 🐳 Docker
 
-L'assistant utilise des modèles de langage génératifs pour :
-- Expliquer le fonctionnement du système
-- Répondre aux questions sur les films
-- Suggérer des films par genre
-- Discuter de cinéma de manière interactive
+```bash
+# Build
+docker build -t cinematch:latest .
 
-## 🔒 Sécurité
+# Run
+docker run -p 8501:8501 \
+  -e GROQ_API_KEY=votre_cle \
+  -e TMDB_API_KEY=votre_cle \
+  cinematch:latest
 
-- Les clés API sont stockées dans `.env` (non versionné)
-- Utilisation de variables d'environnement
-- Timeout sur les requêtes API
-- Gestion des erreurs robuste
+# Docker Compose
+docker-compose up -d
+```
 
-## 📝 Notes
+## 🔄 CI/CD
 
-- **Limites API gratuites :**
-  - Gemini : 60 requêtes/minute
-  - Groq : ~30 requêtes/minute
-  - Hugging Face : Peut être lent selon le modèle
+- **CI Tests**: Auto tests sur push
+- **Docker Build**: Build & push vers ghcr.io
 
-- **Performance :**
-  - Le cache Streamlit accélère les recommandations
-  - Les affiches sont mises en cache
-  - La matrice de similarité n'est calculée qu'une fois
+```bash
+# Pull l'image
+docker pull ghcr.io/souleymanehamaneadji/movie-recommender-mvp:latest
+```
 
 ## 🤝 Contribution
 
-N'hésitez pas à ouvrir des issues ou des pull requests pour améliorer l'application !
+Les PRs sont les bienvenues!
 
-## 📄 Licence
+1. Fork le projet
+2. Créez une branche (`git checkout -b feature/AmazingFeature`)
+3. Commit (`git commit -m 'Add AmazingFeature'`)
+4. Push (`git push origin feature/AmazingFeature`)
+5. Ouvrez une Pull Request
 
-Ce projet est à usage éducatif et personnel.
+## 📜 Licence
+
+MIT License - Voir [LICENSE](LICENSE)
+
+## 👤 Auteur
+
+**SOULEYMANE HAMANE ADJI**
+- GitHub: [@SOULEYMANEHAMANEADJI](https://github.com/SOULEYMANEHAMANEADJI)
+
+## 🙏 Remerciements
+
+- [MovieLens](https://grouplens.org/datasets/movielens/) - Dataset
+- [Groq](https://groq.com) - Infrastructure IA
+- [TMDb](https://www.themoviedb.org) - API Posters
+- [Streamlit](https://streamlit.io) - Framework
 
 ---
 
-**Développé avec ❤️ et IA** | Données : MovieLens | Posters : TMDb
+⭐ **Star ce repo si ça vous aide!**
+
+**Construit avec ❤️ et Python**
